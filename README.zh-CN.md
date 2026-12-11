@@ -68,6 +68,23 @@ originos-font-compat validate "手机字体/源 字体.adapt.ttf" --json
 7. 点击「安装并打开 iTheme（不备份）」，随后立即呼出游戏魔盒侧边栏，等待自动跳转至系统主题商店。
 8. 找到此前下载的字体并点击「应用」，完成字体替换。
 
+<table>
+  <thead>
+    <tr>
+      <th>游戏魔盒列表</th>
+      <th>字体与备份</th>
+      <th>安装并打开 iTheme</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="assets/screenshots/gc-tune-game-list.png"><img src="assets/screenshots/gc-tune-game-list.png" width="220" alt="GC Tune 显示已添加至游戏魔盒列表"></a></td>
+      <td><a href="assets/screenshots/gc-tune-personalization.png"><img src="assets/screenshots/gc-tune-personalization.png" width="220" alt="GC Tune 个性化页面中的字体和备份入口"></a></td>
+      <td><a href="assets/screenshots/gc-tune-install-itheme.png"><img src="assets/screenshots/gc-tune-install-itheme.png" width="220" alt="GC Tune 中用于安装字体并打开 iTheme 的按钮"></a></td>
+    </tr>
+  </tbody>
+</table>
+
 ShadowxInk 汉化版已提供可变字体静态化、轴调节、字体快照和还原、本地字体库及字体清理。其静态化流程是否包含相同的兼容性处理，目前仍待确认。本项目提供可重复的电脑端字形精简、边界重算、度量分析、批量适配和结构验证流程。
 
 ## 实验数据与实际效果
@@ -83,7 +100,7 @@ ShadowxInk 汉化版已提供可变字体静态化、轴调节、字体快照和
 
 两份字体的 UPM 均为 2048。全局字形边界高度减少约 **41.58%**。作者共处理 45 款，Text、Text Italic、Display、Display Italic、Rounded 各 9 款，均通过基础字体结构解析。Text Semibold 600 已通过初步 OriginOS 实机测试，其余样式的完整实机验证仍待完成。测试中发生过一次快速自动重启，原因尚未确认。
 
-以上是单个案例。全局字形边界只是可能影响布局的因素之一。实测截图将在脱敏后补充。 [截图清单](assets/screenshots/README.md)
+以上是单个案例。全局字形边界只是可能影响布局的因素之一。同一界面的适配前后实测对比图待补充。 [截图清单](assets/screenshots/README.md)
 
 ## 已知限制、排查及恢复
 

@@ -68,6 +68,23 @@ The maintainer tried the ShadowxInk Simplified Chinese build. It has a Chinese i
 7. Tap **安装并打开 iTheme（不备份）** and immediately open the Game Box sidebar. Wait for the system Theme Store to open.
 8. Find the font you previously downloaded and tap **Apply** to replace it.
 
+<table>
+  <thead>
+    <tr>
+      <th>Game Box list</th>
+      <th>Font and backup</th>
+      <th>Install and open iTheme</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="assets/screenshots/gc-tune-game-list.png"><img src="assets/screenshots/gc-tune-game-list.png" width="220" alt="GC Tune confirms that it is in the Game Box list"></a></td>
+      <td><a href="assets/screenshots/gc-tune-personalization.png"><img src="assets/screenshots/gc-tune-personalization.png" width="220" alt="Font and Backup entries in GC Tune Personalization"></a></td>
+      <td><a href="assets/screenshots/gc-tune-install-itheme.png"><img src="assets/screenshots/gc-tune-install-itheme.png" width="220" alt="GC Tune button to install the font and open iTheme"></a></td>
+    </tr>
+  </tbody>
+</table>
+
 The ShadowxInk build also provides variable-font instancing and axis controls, snapshots and restoration, a local font library, and font cleanup. Whether it performs the same compatibility processing remains unverified. This project provides a reproducible desktop workflow for glyph subsetting, bounds recalculation, metric analysis, batch adaptation, and structural checks.
 
 ## Maintainer's experiment
@@ -83,7 +100,7 @@ In an Apple SF Pro case study, converting OTF via FontForge, installing the orig
 
 Both fonts use 2048 UPM. The bounds height decreased by approximately **41.58%**. The maintainer produced 45 styles, with nine each of Text, Text Italic, Display, Display Italic, and Rounded. All 45 passed basic structural parsing. Text Semibold 600 passed a preliminary OriginOS device test. Complete device verification of the remaining styles is pending. One rapid automatic reboot occurred during testing, and its cause remains unknown.
 
-These results describe one case. Global glyph bounds are one possible contributor to layout issues. Real screenshots will be added after personal information has been redacted. [Screenshot inventory](assets/screenshots/README.md)
+These results describe one case. Global glyph bounds are one possible contributor to layout issues. Before-and-after screenshots of the same screen are pending. [Screenshot inventory](assets/screenshots/README.md)
 
 ## Limits, troubleshooting, and recovery
 
