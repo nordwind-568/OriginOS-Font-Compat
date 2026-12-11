@@ -8,6 +8,33 @@
 
 A lightweight font compatibility toolkit for OriginOS, powered by FontTools. Convert, subset, and optimize fonts for improved system UI compatibility.
 
+## Phase 1 · SF Pro
+
+The local SF Pro inventory contains **45 static TrueType fonts**, with nine weights from 100 to 900 in each group. All 45 passed desktop structure, metrics, weight, italic-flag and printable ASCII checks. [SF Pro local workflow](docs/sf-pro.md)
+
+| Group | Faces | Unicode mappings per face |
+| --- | ---: | ---: |
+| Text | 9 | 526 |
+| Display | 9 | 526 |
+| Rounded | 9 | 504 |
+| Text Italic | 9 | 494 |
+| Display Italic | 9 | 494 |
+
+The existing files report version `22.3d1e4`. Text and Display share the `SFPro-Regular` PostScript name across 18 files. Their 18 italic counterparts share `SFPro-RegularItalic`. Those files are distinguishable by filename and weight metadata. The tested subsets exclude CJK ideographs.
+
+In the maintainer's Text Semibold 600 case study, conversion with FontForge, the original variable font, and static instancing each left layout issues. The maintainer observed improvement after combining a static instance, Unicode subsetting, and outline bounds recalculation.
+
+| Measurement | Original | Adapted |
+| --- | ---: | ---: |
+| `head.yMax` | 2939 | 1972 |
+| `head.yMin` | -1291 | -499 |
+| Global bounds height | 4230 | 2471 |
+| Glyphs | 36,127 | 1,140 |
+
+Both fonts use 2048 UPM. Global bounds height decreased by **41.58%**. The maintainer reported a preliminary OriginOS pass for Text Semibold 600 and one rapid automatic reboot during testing, with the cause unresolved. Complete device testing for the other faces is pending. These results apply to this case. Before-and-after screenshots are pending. [Screenshot inventory](assets/screenshots/README.md)
+
+The published project provides the tool and documentation. Use the official package under the applicable Apple terms. Google Sans, Inter, and Roboto are planned for phase 2. [Apple Developer Fonts](https://developer.apple.com/fonts/)
+
 ## Why this exists
 
 Some third-party fonts installed through GC Tune and iTheme on vivo and iQOO phones have been observed to clip Douyin nicknames, stretch WeChat unread badges into ovals, render some Bilibili text incorrectly, change system popup menu heights, or disrupt mixed CJK and Latin typography. Variable fonts can present additional compatibility issues.
@@ -86,21 +113,6 @@ The maintainer tried the ShadowxInk Simplified Chinese build. It has a Chinese i
 </table>
 
 The ShadowxInk build also provides variable-font instancing and axis controls, snapshots and restoration, a local font library, and font cleanup. Whether it performs the same compatibility processing remains unverified. This project provides a reproducible desktop workflow for glyph subsetting, bounds recalculation, metric analysis, batch adaptation, and structural checks.
-
-## Maintainer's experiment
-
-In an Apple SF Pro case study, converting OTF via FontForge, installing the original variable font, and creating a static instance with FontTools each left some layout issues. The maintainer saw an improvement after combining instancing, Unicode subsetting, and bounds recalculation.
-
-| Measurement | Original | Adapted |
-| --- | ---: | ---: |
-| `head.yMax` | 2939 | 1972 |
-| `head.yMin` | -1291 | -499 |
-| Global bounds height | 4230 | 2471 |
-| Glyphs | 36127 | 1140 |
-
-Both fonts use 2048 UPM. The bounds height decreased by approximately **41.58%**. The maintainer produced 45 styles, with nine each of Text, Text Italic, Display, Display Italic, and Rounded. All 45 passed basic structural parsing. Text Semibold 600 passed a preliminary OriginOS device test. Complete device verification of the remaining styles is pending. One rapid automatic reboot occurred during testing, and its cause remains unknown.
-
-These results describe one case. Global glyph bounds are one possible contributor to layout issues. Before-and-after screenshots of the same screen are pending. [Screenshot inventory](assets/screenshots/README.md)
 
 ## Limits, troubleshooting, and recovery
 
