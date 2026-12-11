@@ -1,0 +1,7 @@
+include README.zh-CN.md CHANGELOG.md CONTRIBUTING.md SECURITY.md requirements.txt
+recursive-include assets *.md
+recursive-include docs *.md
+recursive-include tests *.py
+global-exclude *.[tT][tT][fF] *.[oO][tT][fF] *.[tT][tT][cC] *.[oO][tT][cC]
+global-exclude *.[wW][oO][fF][fF] *.[wW][oO][fF][fF]2
+global-exclude *.[dD][mM][gG] *.[pP][kK][gG] *.[aA][pP][kK] *.tmp
